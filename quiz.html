@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나를 맞춰봐 퀴즈</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; }
+        .quiz-container {
+            margin: 150px auto;
+            padding: 100px;
+            border: 2px solid #ccc;
+            border-radius: 100px;
+            width: 400px;
+        }
+        input {
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor:pointer;
+        }
+        #result-message {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        #hint-message {
+            margin-top: 10px;
+            color: black;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>나를 맞춰봐!</h1>
+        <p>내가 가장 좋아하는 취미는 무엇일까요?</p>
+        <input type="text" id="answer-input" placeholder="정답을 입력하세요">
+        <button onclick="checkAnswer()">정답 확인!</button>
+        <p id="result-message"></p>
+        <hr> <p id="hint-message"></p>
+        <button onclick="showHint()">힌트</button>
+    </div>
+    <br><br>
+    <a href="index.html">돌아가기</a>
+    
+    <script>
+        function checkAnswer() {
+            let userAnswer = document.getElementById('answer-input').value;
+            let correctAnswer = '체스';
+            let resultMessage = document.getElementById('result-message');
+
+            if(userAnswer === correctAnswer) {
+                resultMessage.innerText = "정답!🎉";
+                resultMessage.style.color = "pink";
+            }
+            else {
+                resultMessage.innerText = "오답😢! 다시 시도하세요!";
+                resultMessage.style.color = "red";
+            }
+        }
+
+        function showHint() {
+            let hintMessage=document.getElementById('hint-message');
+            hintMessage.innerText= "힌트:메그너스 칼슨, 스톡피쉬, 장기";
+        }
+    </script>
+</body>
+</html>

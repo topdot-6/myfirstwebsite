@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>두더지 잡기 게임</title>
+    <style>
+        /* 여기에 게임 디자인을 위한 CSS를 넣어줄 거예요 */
+        body { text-align: center; font-family: sans-serif; }
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(4, 100px);
+            gap: 10px;
+            margin: 20px auto;
+            width: 440px;
+            height: 320px;
+            border: 2px solid black;
+        }
+        .hole {
+            background-color: #deb887;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        .mole {
+            position: absolute;
+            top: 100%; /* 두더지가 구멍 아래에 숨어있어요 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background-image: url("햄스터.png");
+            border-radius: 50%;
+            transition: top 0.2s; /* 두더지가 올라오는 효과를 부드럽게! */
+            cursor: pointer;
+        }
+        .mole.up {
+            top: 10%; /* 'up' 클래스가 추가되면 두더지가 위로 올라와요 */
+        }
+    </style>
+</head>
+<body>
+    <h1>두더지 잡기 게임!</h1>
+    <h2>점수: <span id="score">0</span></h2>
+    <div class="game-board">
+        <div class="hole"><div class="mole" data-index="0"></div></div>
+        <div class="hole"><div class="mole" data-index="1"></div></div>
+        <div class="hole"><div class="mole" data-index="2"></div></div>
+        <div class="hole"><div class="mole" data-index="3"></div></div>
+        <div class="hole"><div class="mole" data-index="4"></div></div>
+        <div class="hole"><div class="mole" data-index="5"></div></div>
+        <div class="hole"><div class="mole" data-index="6"></div></div>
+        <div class="hole"><div class="mole" data-index="7"></div></div>
+        <div class="hole"><div class="mole" data-index="8"></div></div>
+        <div class="hole"><div class="mole" data-index="9"></div></div>
+        <div class="hole"><div class="mole" data-index="10"></div></div>
+        <div class="hole"><div class="mole" data-index="11"></div></div>
+    </div>
+    <button onclick="startGame()">게임 시작!</button>
+    <br><br>
+       <a href="index.html">돌아가기</a>
+<script>
+    const holes = document.querySelectorAll('.mole');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+    let lastHole;
+
+    function randomHole(holes) {
+        // 1. 0~11 사이의 무작위 숫자를 뽑아요
+        const index = Math.floor(Math.random() * holes.length);
+        const hole = holes[index];
+        // 2. 이전에 나온 구멍과 같으면 다시 뽑아요
+        if (hole === lastHole) {
+            return randomHole(holes);
+        }
+        lastHole = hole;
+        return hole;
+    }
+
+    function popUp() {
+        // 3. 무작위 구멍을 선택해서 두더지를 올라오게 해요
+        const time = Math.random() * 1000 + 500; // 0.5초 ~ 1.5초 사이의 시간
+        const hole = randomHole(holes);
+        hole.classList.add('up'); // 두더지에게 'up' 클래스를 붙여서 올라오게 해요
+        setTimeout(() => {
+            hole.classList.remove('up'); // time이 지나면 'up' 클래스를 떼서 다시 숨겨요
+            if (!timeUp) popUp(); // 게임이 끝나지 않았으면 다시 두더지를 올립니다
+        }, time);
+    }
+
+    function startGame() {
+        score = 0;
+        scoreDisplay.textContent = score;
+        timeUp = false;
+        popUp(); // 첫 두더지를 올립니다
+        setTimeout(() => timeUp = true, 300000); // 300초 후에 게임을 끝냅니다
+    }
+
+    function whack(e) {
+        if (!e.isTrusted) return; // 사람이 누른 건지 확인
+        if (e.target.classList.contains('up')) {
+            score++;
+            e.target.classList.remove('up'); // 두더지를 잡으면 바로 숨깁니다
+        }
+        scoreDisplay.textContent = score;
+    }
+
+    holes.forEach(hole => hole.addEventListener('click', whack));
+</script>
+</body>
+</html>
